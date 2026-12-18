@@ -27,6 +27,8 @@ public class Musicas {
     private ListaDeReprodução listaDeReprodução;
 
 
+    protected Musicas() {
+    }
 
     public Musicas(String titulo, String artista, String album, Integer ano, String genero, ListaDeReprodução listaDeReprodução) {
         this.titulo = titulo;

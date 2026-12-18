@@ -16,4 +16,6 @@ public record ListaDTOResponse(String nome, String descricao, List<MusicaDTOResp
                         m.getAlbum(), m.getAno(), m.getGenero()))
                         .toList());
     }
+
+
 }

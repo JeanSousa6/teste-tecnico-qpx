@@ -23,6 +23,8 @@ public class ListaDeReprodução {
     @OneToMany(mappedBy = "listaDeReprodução" , cascade = CascadeType.ALL)
     private List<Musicas> musicas = new ArrayList<>();
 
+    protected ListaDeReprodução() {
+    }
 
     public ListaDeReprodução(String nome, String descricao){
         this.nome = nome;
