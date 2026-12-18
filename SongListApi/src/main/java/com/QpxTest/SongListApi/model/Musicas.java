@@ -24,17 +24,17 @@ public class Musicas {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "lista_id", nullable = false)
-    private ListaDeProdução listaDeProdução;
+    private ListaDeReprodução listaDeReprodução;
 
 
 
-    public Musicas(String titulo, String artista, String album, Integer ano, String genero, ListaDeProdução listaDeProdução) {
+    public Musicas(String titulo, String artista, String album, Integer ano, String genero, ListaDeReprodução listaDeReprodução) {
         this.titulo = titulo;
         this.artista = artista;
         this.album = album;
         this.ano = ano;
         this.genero = genero;
-        this.listaDeProdução = listaDeProdução;
+        this.listaDeReprodução = listaDeReprodução;
     }
 
     public Musicas(String titulo, String artista) {
@@ -83,11 +83,12 @@ public class Musicas {
         this.genero = genero;
     }
 
-    public ListaDeProdução getListaDeProdução() {
-        return listaDeProdução;
+    public ListaDeReprodução getListaDeProdução() {
+        return listaDeReprodução;
+
     }
 
-    public void setListaDeProdução(ListaDeProdução listaDeProdução) {
-        this.listaDeProdução = listaDeProdução;
+    public void setListaDeReprodução(ListaDeReprodução listaDeReprodução) {
+        this.listaDeReprodução = listaDeReprodução;
     }
 }

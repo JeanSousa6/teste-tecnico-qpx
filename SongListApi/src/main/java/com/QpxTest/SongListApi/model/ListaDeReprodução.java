@@ -8,7 +8,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "tb_lista")
-public class ListaDeProdução {
+public class ListaDeReprodução {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,33 +17,39 @@ public class ListaDeProdução {
     @Column(nullable = false)
     private String nome;
 
-    @Column
+    @Column(nullable = false)
     private String descricao;
 
-    @OneToMany(mappedBy = "listaDeProdução" , cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "listaDeReprodução" , cascade = CascadeType.ALL)
     private List<Musicas> musicas = new ArrayList<>();
+
+
+    public ListaDeReprodução(String nome, String descricao){
+        this.nome = nome;
+        this.descricao = descricao;
+    }
+
+
+    public void addMusica(Musicas musica)
+    {
+        musicas.add(musica);
+        musica.setListaDeReprodução(this);
+    }
 
     public String getNome() {
         return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
     }
 
     public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
 
     public List<Musicas> getMusicas() {
         return musicas;
     }
 
-    public void setMusicas(List<Musicas> musicas) {
-        this.musicas = musicas;
-    }
+
+
+
 }
