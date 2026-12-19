@@ -2,7 +2,9 @@ package com.QpxTest.SongListApi.services;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.QpxTest.SongListApi.dto.ListaDTORequest;
 import com.QpxTest.SongListApi.dto.ListaDTOResponse;
@@ -50,5 +52,17 @@ public class ListaService {
     }
 
 
+    @Transactional
+    public ListaDTOResponse buscarPorNome(String nome) {
+        ListaDeReprodução lista = repository.findByNome(nome)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Lista não encontrada."));
+        return ListaDTOResponse.listaDTOResponse(lista);
+    }
 
+    @Transactional
+    public void deletarPorNome(String nome) {     
+        ListaDeReprodução lista = repository.findByNome(nome)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Lista não encontrada."));
+        repository.delete(lista);
+    }
 }
