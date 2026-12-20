@@ -1,0 +1,174 @@
+{
+  "info": {
+    "_postman_id": "0c608b42-b894-429e-be82-8fb28dffe62a",
+    "name": "TesteQpx",
+    "description": "API REST - SongList API\n\nMétodo simples de cadastro(POST) - com login e senha apenas\n\nMétodo de autenticação(POST) - Utilizar o login e senha cadastradas\n\nLista de músicas desenvolvida em Java Spring Boot\n\nPermite criar listas (POST)\n\nConsultar todas (GET)\n\nConsultar por nome\n\ne Deletear por nome\n\nPersistência via H2 - Banco de Dados em Memória",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "35120147"
+  },
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Cadastrar Usuário",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"login\":\"{{login}}\",\n    \"senha\":\"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjoiSldUIn0K.IHsic3ViIjogIjMiICwgIm5vbWUiOiJ1c2VyVGVzdDMiLCAiZXhwIjogMTc5Nzc5ODQ2OSB9IAog.ND1PvZl7DTa_F0AQO8ccA18RIXfHF5xF2plxNKMV8C8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"login\":\"{{login}}\",\n    \"senha\":\"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login/singin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login",
+                "singin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Endpoints - Song List",
+      "item": [
+        {
+          "name": "Criar Lista",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Depeche Mode - Essenciais\",\n  \"descricao\": \"Clássicos do synth-pop dos anos 80 e 90\",\n  \"musicas\": [\n    { \"titulo\": \"Enjoy the Silence\", \"artista\": \"Depeche Mode\", \"album\": \"Violator\", \"ano\": 1990 },\n    { \"titulo\": \"Personal Jesus\", \"artista\": \"Depeche Mode\", \"album\": \"Violator\", \"ano\": 1990 },\n    { \"titulo\": \"Policy of Truth\", \"artista\": \"Depeche Mode\", \"album\": \"Violator\", \"ano\": 1990 },\n    { \"titulo\": \"Never Let Me Down Again\", \"artista\": \"Depeche Mode\", \"album\": \"Music for the Masses\", \"ano\": 1987 },\n    { \"titulo\": \"Strangelove\", \"artista\": \"Depeche Mode\", \"album\": \"Music for the Masses\", \"ano\": 1987 },\n    { \"titulo\": \"Just Can't Get Enough\", \"artista\": \"Depeche Mode\", \"album\": \"Speak & Spell\", \"ano\": 1981 },\n    { \"titulo\": \"Everything Counts\", \"artista\": \"Depeche Mode\", \"album\": \"Construction Time Again\", \"ano\": 1983 },\n    { \"titulo\": \"People Are People\", \"artista\": \"Depeche Mode\", \"album\": \"Some Great Reward\", \"ano\": 1984 },\n    { \"titulo\": \"Walking in My Shoes\", \"artista\": \"Depeche Mode\", \"album\": \"Songs of Faith and Devotion\", \"ano\": 1993 },\n    { \"titulo\": \"Precious\", \"artista\": \"Depeche Mode\", \"album\": \"Playing the Angel\", \"ano\": 2005 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/lists",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lists"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Lista",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lists",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lists"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Lista por Nome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lists/{{listName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lists",
+                "{{listName}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Lista por Nome",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lists/{{listName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lists",
+                "{{listName}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "listName",
+      "value": ""
+    }
+  ]
+}

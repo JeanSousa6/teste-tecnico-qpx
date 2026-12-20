@@ -17,11 +17,14 @@ public class AuthService {
     //Utilizando um gerador de hash para proteger as senhas do banco
     private final BCryptPasswordEncoder enconder = new BCryptPasswordEncoder(12);
 
+
     private UsuarioRepository repository;
     private JWTService jwtService;
 
-    public AuthService(UsuarioRepository repository){
-        this.repository = repository;
+
+    public AuthService(UsuarioRepository usuarioRepository, JWTService jwtService) {
+        this.repository = usuarioRepository;
+        this.jwtService = jwtService;
     }
 
 

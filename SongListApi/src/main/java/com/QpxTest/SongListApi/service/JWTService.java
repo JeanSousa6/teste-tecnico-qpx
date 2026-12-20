@@ -4,6 +4,7 @@
 package com.QpxTest.SongListApi.service;
 
 import com.QpxTest.SongListApi.model.Usuario;
+import com.QpxTest.SongListApi.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -18,9 +19,9 @@ public class JWTService {
 
     private static final String ALGORITMO = "HmacSHA256";
 
-    @Value("${app.jwt.secret")
+    @Value("${app.jwt.secret}")
     private String secret;
-    @Value("${app.jwt.expiration-second")
+    @Value("${app.jwt.expiration-second}")
     private long expirationInSeconds;
 
     public long getExpirationInSeconds() {
@@ -35,8 +36,8 @@ public class JWTService {
                 {"alg": "HS256", "typ":"JWT"}
                 """);
         String payload = base64EncoderURL("""
-                {"sub": "%s" , "nome":"%s", "exp": %d } 
-                """.formatted(usuario.getId().toString() , usuario.getLogin() , expirationInSeconds));
+                {"sub": "%s" , "nome":"%s", "exp": %d }\s
+               \s""".formatted(usuario.getId().toString() , usuario.getLogin() , expiraEm));
 
 
         String signature = assinar(header + "." + payload);
