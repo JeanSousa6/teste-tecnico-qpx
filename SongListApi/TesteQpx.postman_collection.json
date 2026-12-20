@@ -1,0 +1,100 @@
+{
+  "info": {
+    "_postman_id": "0c608b42-b894-429e-be82-8fb28dffe62a",
+    "name": "TesteQpx",
+    "description": "API REST - SongList API\n\nLista de músicas desenvolvida em Java Spring Boot\n\nPermite criar listas (POST)\n\nConsultar todas (GET)\n\nConsultar por nome\n\ne Deletear por nome\n\nPersistência via H2 - Banco de Dados em Memória",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "35120147"
+  },
+  "item": [
+    {
+      "name": "Criar Lista",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nome\": \"The Who\",\n    \"descricao\": \"Músicas de The Who\",\n    \"musicas\": [\n        {\n            \"titulo\": \"My Generation\",\n            \"artista\": \"The Who\",\n            \"album\": \"My Generation\",\n            \"ano\": 1965,\n            \"genero\": \"Rock\"\n        },\n        {\n            \"titulo\": \"Pinball Wizard\",\n            \"artista\": \"The Who\",\n            \"album\": \"Tommy\",\n            \"ano\": 1969,\n            \"genero\": \"Rock\"\n        },\n        {\n            \"titulo\": \"Baba O'Riley\",\n            \"artista\": \"The Who\",\n            \"album\": \"Who's Next\",\n            \"ano\": 1971,\n            \"genero\": \"Rock\"\n        },\n        {\n            \"titulo\": \"Behind Blue Eyes\",\n            \"artista\": \"The Who\",\n            \"album\": \"Who's Next\",\n            \"ano\": 1971,\n            \"genero\": \"Rock\"\n        },\n        {\n            \"titulo\": \"Won't Get Fooled Again\",\n            \"artista\": \"The Who\",\n            \"album\": \"Who's Next\",\n            \"ano\": 1971,\n            \"genero\": \"Hard rock\"\n        },\n        {\n            \"titulo\": \"Who Are You\",\n            \"artista\": \"The Who\",\n            \"album\": \"Who Are You\",\n            \"ano\": 1978,\n            \"genero\": \"Hard rock\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/lists",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lists"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Lista",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lists",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lists"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Lista por Nome",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lists/{{listName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lists",
+            "{{listName}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deletar Lista por Nome",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lists/{{listName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lists",
+            "{{listName}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "listName",
+      "value": ""
+    }
+  ]
+}

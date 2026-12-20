@@ -5,10 +5,10 @@ spring:
     url: jdbc:h2:file:./data/testdb
     username: sa
     password: "testeTecnico"
-    h2:
-      console:
-        enabled: true
-    jpa:
-      hibernate:
-        ddl-auto: update
-      show-sql: true
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

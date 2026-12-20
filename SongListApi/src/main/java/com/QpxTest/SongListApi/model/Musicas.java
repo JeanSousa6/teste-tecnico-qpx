@@ -16,7 +16,6 @@ public class Musicas {
 
     @Column(nullable = false , unique = true)
     private String titulo;
-    @Column(nullable = false , unique = true)
     private String artista;
     private String album;
     private Integer ano;

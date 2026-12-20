@@ -1,4 +1,4 @@
-package com.QpxTest.SongListApi.services;
+package com.QpxTest.SongListApi.service;
 
 import java.util.List;
 
@@ -31,7 +31,7 @@ public class ListaService {
         ListaDeReprodução listaDeReprodução =
                 new ListaDeReprodução(request.nome(), request.descricao());
 
-        request.lista().forEach(musica -> listaDeReprodução.addMusica(
+        request.musicas().forEach(musica -> listaDeReprodução.addMusica(
                 new Musicas(
                         musica.titulo(),
                         musica.artista(),
