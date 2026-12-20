@@ -12,3 +12,8 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+
+app:
+  jwt:
+    secret: Tm9zc2EgaGlzdMOzcmlhIHJlZGVmaW5lIGEgc2ltcGxpY2lkYWRlIGUgYSBzdXN0ZW50YWJpbGlkYWRlIG5hcyBjaWRhZGVzLg==
+    expiration-second: 3600 #1h

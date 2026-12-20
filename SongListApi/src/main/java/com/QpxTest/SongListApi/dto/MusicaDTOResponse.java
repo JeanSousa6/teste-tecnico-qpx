@@ -11,7 +11,4 @@ public record MusicaDTOResponse(
         String genero
 ) {
 
-    public static  MusicaDTOResponse MusicaDTOResponse (Musicas m){
-        return new MusicaDTOResponse(m.getTitulo(), m.getArtista(), m.getAlbum(), m.getAno(), m.getGenero());
-    }
 }

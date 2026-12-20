@@ -18,14 +18,11 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 
-
 @RestController
 @RequestMapping("/lists")
 public class SongListController {
 
-
     private final ListaService service;
-
 
     public SongListController(ListaService service) {
         this.service = service;
@@ -43,7 +40,6 @@ public class SongListController {
         return ResponseEntity.status(HttpStatus.OK).body(listas);
     }
 
-   
     @GetMapping("/{nome}")  
     public ResponseEntity<ListaDTOResponse> buscarListaPorNome(@PathVariable String nome) {
         ListaDTOResponse lista = service.buscarPorNome(nome);
@@ -54,7 +50,6 @@ public class SongListController {
     public ResponseEntity<Void> deletarListaPorNome(@PathVariable String nome) {
         service.deletarPorNome(nome);
         return ResponseEntity.noContent().build();
-
     }
 
 }

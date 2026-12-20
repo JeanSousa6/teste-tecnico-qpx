@@ -13,7 +13,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -55,7 +54,6 @@ class ListaServiceTest {
         assertEquals(2, resultado.musicas().size());
     }
 
-
     @Test
     @DisplayName("Testando a consulta")
     void buscaPorNomeETodos(){
@@ -75,9 +73,4 @@ class ListaServiceTest {
         assertEquals("Fase clássica com Ozzy Osbourne" , resultado.get(1).descricao());
 
     }
-
-
-
-
-
 }
