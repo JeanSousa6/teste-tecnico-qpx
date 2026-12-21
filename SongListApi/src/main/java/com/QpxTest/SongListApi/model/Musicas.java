@@ -14,7 +14,7 @@ public class Musicas {
 
     //ter pelo menos um titulo com o restante opcional
 
-    @Column(nullable = false , unique = true)
+    @Column(nullable = false)
     private String titulo;
     private String artista;
     private String album;

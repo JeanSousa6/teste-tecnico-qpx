@@ -22,6 +22,8 @@
       </div>
     </header>
 
+    <router-outlet />
+
     @if (modalAberto()) {
     <div class="modal-fundo" (click)="fecharModal()">
       <div class="modal" (click)="$event.stopPropagation()">
@@ -30,12 +32,10 @@
           <button class="modal-fechar" (click)="fecharModal()">✕</button>
         </div>
 
-        <app-lista-form />
+        <app-lista-form (salvo)="fecharModal()" (cancelar)="fecharModal()" />
       </div>
     </div>
     }
-
-
 
   </main>
 </div>

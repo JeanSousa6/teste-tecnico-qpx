@@ -1,0 +1,41 @@
+@for (lista of listas(); track lista.id) {
+<div class="card-lista">
+    <h3>{{ lista.nome }}</h3>
+    <p>{{ lista.descricao }}</p>
+
+    @if (lista.musicas.length > 0) {
+     <button class="btn-ver" (click)="abrirMusicas(lista)">Ver músicas</button>
+
+    }
+
+    <div class="card-rodape">
+        <span>{{ lista.musicas.length }} {{ lista.musicas.length === 1 ? 'música' : 'músicas' }}</span>
+        <button class="btn-excluir" (click)="excluir(lista)">Excluir</button>
+    </div>
+</div>
+} @empty {
+<p class="vazio">Nenhuma lista cadastrada.</p>
+}
+
+@if (listaAberta(); as lista) {
+  <div class="modal-fundo" (click)="fecharMusicas()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-topo">
+        <h2>{{ lista.nome }}</h2>
+        <button class="modal-fechar" (click)="fecharMusicas()">✕</button>
+      </div>
+
+      <ul class="lista-musicas">
+        @for (musica of lista.musicas; track $index) {
+          <li>
+            <div>
+              <strong>{{ musica.titulo }}</strong>
+              <span>{{ musica.artista }}</span>
+            </div>
+            <small>{{ musica.album }} · {{ musica.ano }}</small>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+}

@@ -131,6 +131,7 @@
 }
 
 .modal {
+
   width: min(600px, 92vw);
   max-height: 85vh;
   overflow-y: auto;
@@ -140,6 +141,12 @@
   border: 1px solid rgba(182, 164, 242, 0.2);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
   animation: subir 0.25s ease;
+    scrollbar-width: thin;
+  scrollbar-color: #6e56c9 transparent;
+
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-thumb { background: #6e56c9; border-radius: 999px; }
+  &::-webkit-scrollbar-track { background: transparent; }
 }
 
 .modal-topo {

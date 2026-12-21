@@ -26,6 +26,7 @@ input, textarea {
 textarea {
   resize: vertical;
   min-height: 120px;
+  max-height: 10vh;
   line-height: 1.5;
 }
 

@@ -13,6 +13,7 @@ import { ListaService } from '../services/lista';
 export class ListaForm {
   
   cancelar = output<void>();
+  salvo = output<void>();        
 
   private fb = inject(FormBuilder);
 
@@ -40,7 +41,12 @@ export class ListaForm {
    
   salvar() {
   this.listaService.criar(this.form.value).subscribe({
-    next: () => console.log('Lista salva!'),
+    next: () => {
+      this.form.reset();
+      this.musicas.clear();
+      this.listaService.consultar();
+      this.salvo.emit();      
+    },
     error: (erro) => console.error('Erro ao salvar', erro),
   });
   

@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
-import { ListaForm } from './lista-form/lista-form';
+import { ListaForm  } from './lista-form/lista-form';
+import { ComponentLista } from './component-lista/component-lista';
 
 export const routes: Routes = [
-    {
-        path:'criarLista',
-        component: ListaForm
-    }
+    
+        {path: '', component: ComponentLista },               
+        {path: 'criarLista', component: ListaForm }
+    
+    ];
 
-];
+
