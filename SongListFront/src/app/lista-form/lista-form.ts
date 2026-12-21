@@ -1,6 +1,7 @@
-import { Component, inject, output} from '@angular/core';
-import { ReactiveFormsModule , FormBuilder } from '@angular/forms';
-import { App } from '../app';
+import { Component, inject, output } from '@angular/core';
+import { ReactiveFormsModule, FormBuilder, FormArray } from '@angular/forms';
+import { ListaService } from '../services/lista';
+
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -8,14 +9,41 @@ import { App } from '../app';
   styleUrl: './lista-form.scss',
   templateUrl: './lista-form.html',
 })
+
 export class ListaForm {
-   private fb = inject(FormBuilder);
+  
+  cancelar = output<void>();
+
+  private fb = inject(FormBuilder);
 
   form = this.fb.group({
     nome: [''],
     descricao: [''],
+    musicas: this.fb.array([]),
   });
 
-  cancelar = output<void>();
+
+  get musicas() {
+    return this.form.get('musicas') as FormArray;
+  }
+
+  adicionarMusica() {
+    this.musicas.push(
+      this.fb.group({
+        titulo: [''],
+        artista: [''],
+      })
+    );
+  }
+
+  private listaService = inject(ListaService);
+   
+  salvar() {
+  this.listaService.criar(this.form.value).subscribe({
+    next: () => console.log('Lista salva!'),
+    error: (erro) => console.error('Erro ao salvar', erro),
+  });
+  
+  }
 
 }

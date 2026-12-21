@@ -1,8 +1,21 @@
-<form [formGroup]="form">
+<form [formGroup]="form" (ngSubmit)="salvar()">
   <input formControlName="nome" placeholder="Nome da lista" />
 
-  <textarea formControlName="descricao" rows="5"
-            placeholder="Fale um pouco sobre essa lista..."></textarea>
+  <textarea formControlName="descricao" rows="5" placeholder="Fale um pouco sobre essa lista..."></textarea>
+
+  <div formArrayName="musicas">
+    @for (musica of musicas.controls; track $index) {
+    <div [formGroupName]="$index" class="musica">
+      <input formControlName="titulo" placeholder="Título" />
+      <input formControlName="artista" placeholder="Artista" />
+      <input formControlName="album" placeholder="Álbum" />
+      <input formControlName="ano" type="number" placeholder="Ano" />
+      <input formControlName="genero" placeholder="Gênero" />
+    </div>
+    }
+  </div>
+
+  <button type="button" class="btn-adicionar" (click)="adicionarMusica()">+ Adicionar música</button>
 
   <div class="acoes">
     <button type="submit" class="btn-salvar">Salvar lista</button>
