@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "d03e784e-31cb-41cb-a00b-70a147821951"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -27,11 +28,14 @@
               {
                 "glob": "**/*",
                 "input": "public"
-              }
+              },
+              "src/assets"
             ],
+            
             "styles": [
               "src/styles.scss"
             ]
+            
           },
           "configurations": {
             "production": {

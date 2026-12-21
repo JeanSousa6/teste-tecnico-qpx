@@ -1,0 +1,10 @@
+<form [formGroup]="form">
+  <input formControlName="nome" placeholder="Nome da lista" />
+
+  <textarea formControlName="descricao" rows="5"
+            placeholder="Fale um pouco sobre essa lista..."></textarea>
+
+  <div class="acoes">
+    <button type="submit" class="btn-salvar">Salvar lista</button>
+  </div>
+</form>
