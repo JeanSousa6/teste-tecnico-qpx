@@ -63,7 +63,7 @@ classDiagram
 
 1. Autenticação (só foi implementado a geração de tokens JWT - não há essa função via front e nos endpoints da aplicação)
 2. Teste da Autenticação
-3. Ajustes no Front - nav bar a direita ainda estatico
-4. Validação de lista igual no front
+3. Ajustes no Front - nav bar a direita ainda estático
+4. Validação da lista igual no backend da aplicação
 
 ----
